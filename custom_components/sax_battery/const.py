@@ -27,6 +27,7 @@ SAX_POWER = "power"
 
 CONF_PILOT_FROM_HA = "pilot_from_ha"
 CONF_LIMIT_POWER = "limit_power"
+CONF_HAS_SMARTMETER = "has_smartmeter"
 CONF_MAX_CHARGE = "max_charge"
 CONF_MAX_DISCHARGE = "max_discharge"
 
@@ -40,7 +41,7 @@ CONF_MANUAL_CONTROL = "manual_control"
 DEFAULT_PORT = 502  # Default Modbus port
 
 DEFAULT_MIN_SOC = 15
-DEFAULT_AUTO_PILOT_INTERVAL = 60  # seconds
+DEFAULT_AUTO_PILOT_INTERVAL = 6  # seconds
 
 SAX_PHASE_CURRENTS_SUM = "phase_currents_sum"
 SAX_CURRENT_L1 = "current_l1"

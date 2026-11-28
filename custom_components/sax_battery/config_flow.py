@@ -13,6 +13,7 @@ from .const import (
     CONF_BATTERY_COUNT,
     CONF_DEVICE_ID,
     CONF_ENABLE_SOLAR_CHARGING,
+    CONF_HAS_SMARTMETER,
     CONF_LIMIT_POWER,
     CONF_MASTER_BATTERY,
     CONF_MIN_SOC,
@@ -39,6 +40,7 @@ class SAXBatteryConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._device_id: str = str(uuid.uuid4())  # Generate unique device ID
         self._pilot_from_ha: bool = False
         self._limit_power: bool = False
+        self._has_smartmeter: bool = False
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> Any:
         """Handle the initial step."""
@@ -73,6 +75,7 @@ class SAXBatteryConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._pilot_from_ha = user_input[CONF_PILOT_FROM_HA]
             self._limit_power = user_input[CONF_LIMIT_POWER]
+            self._has_smartmeter = user_input[CONF_HAS_SMARTMETER]
             self._data.update(user_input)
 
             if self._pilot_from_ha:
@@ -85,6 +88,7 @@ class SAXBatteryConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_PILOT_FROM_HA, default=False): bool,
                     vol.Required(CONF_LIMIT_POWER, default=False): bool,
+                    vol.Required(CONF_HAS_SMARTMETER, default=False): bool,
                 }
             ),
             errors=errors,
